@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>한자능력검정 7급Ⅱ 기출문제 풀이</title>
+<meta name="description" content="한국어문회 한자능력검정시험 7급Ⅱ 기출문제 10회분을 골라서 풀고 바로 채점해 보세요.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- 홈: 회차 선택 -->
+<main id="home" class="view">
+  <header class="hero">
+    <div class="hero-mark" aria-hidden="true">漢字</div>
+    <div>
+      <p class="eyebrow">한국어문회 · 한국한자능력검정회</p>
+      <h1>한자능력검정 <span class="grade">7급Ⅱ</span> 기출문제</h1>
+      <p class="lead">풀고 싶은 회차를 고르세요. 60문항 · 50분 · 42문항 이상 정답이면 합격(70%)입니다.</p>
+    </div>
+  </header>
+
+  <section class="home-tools">
+    <button id="btn-random" class="btn btn-ghost" type="button">🎲 무작위 회차로 풀기</button>
+    <span class="home-hint" id="home-summary"></span>
+  </section>
+
+  <section id="exam-grid" class="exam-grid" aria-label="회차 선택"></section>
+
+  <section class="about">
+    <h2>구성 안내</h2>
+    <ul>
+      <li><b>1–22</b> 한자어 독음 쓰기 · <b>23–42</b> 한자 훈음 쓰기 · <b>43–44</b> 한자어 고르기</li>
+      <li><b>45–54</b> 훈음에 맞는 한자 고르기 · <b>55–56</b> 반대자 · <b>57–58</b> 뜻에 맞는 한자어 · <b>59–60</b> 획순</li>
+      <li>진행 상황과 답안은 이 브라우저에 자동 저장되어, 닫았다가 다시 열어도 이어서 풀 수 있습니다.</li>
+    </ul>
+  </section>
+
+  <footer class="site-footer">
+    문제 출처: 사단법인 한국어문회 · 한국한자능력검정회 (<a href="https://www.hanja.re.kr" target="_blank" rel="noopener">hanja.re.kr</a>) 기출문제 ·
+    PDF 모음: <a href="https://winteriscoming2u.tistory.com/36" target="_blank" rel="noopener">Reon's 錄-ing</a><br>
+    비영리 학습용으로 만든 페이지입니다. 문제와 정답의 권리는 각 저작권자에게 있습니다.
+  </footer>
+</main>
+
+<!-- 시험 화면 -->
+<main id="exam" class="view" hidden>
+  <div class="topbar" id="topbar">
+    <button class="btn btn-ghost btn-sm" id="btn-back" type="button">← 목록</button>
+    <div class="top-title">
+      <strong id="exam-title"></strong>
+      <span id="exam-date"></span>
+    </div>
+    <div class="top-stats">
+      <span class="stat" title="푼 문항"><span id="stat-progress">0/60</span></span>
+      <span class="stat timer" id="stat-timer" title="남은 시간 (50분)">50:00</span>
+      <button class="btn btn-ghost btn-sm" id="btn-timer-toggle" type="button" aria-label="타이머 숨기기/보이기" title="타이머 숨기기/보이기">⏱</button>
+    </div>
+    <button class="btn btn-primary btn-sm" id="btn-submit" type="button">제출하기</button>
+  </div>
+  <div class="progress-bar"><div id="progress-fill"></div></div>
+
+  <div class="exam-layout">
+    <div class="exam-main">
+      <section id="result" class="result" hidden></section>
+
+      <div class="exam-options">
+        <label class="switch"><input type="checkbox" id="opt-instant"> <span>문제마다 바로 채점 (연습 모드)</span></label>
+        <label class="switch" id="opt-wrong-wrap" hidden><input type="checkbox" id="opt-wrong"> <span>틀린 문제만 보기</span></label>
+      </div>
+
+      <div id="questions"></div>
+
+      <div class="exam-bottom">
+        <button class="btn btn-primary" id="btn-submit-2" type="button">제출하고 채점하기</button>
+      </div>
+    </div>
+
+    <aside class="navigator" id="navigator" aria-label="문항 목록">
+      <h3>문항 목록</h3>
+      <div class="nav-grid" id="nav-grid"></div>
+      <div class="nav-legend">
+        <span><i class="dot done"></i>답함</span>
+        <span><i class="dot"></i>안 풂</span>
+        <span class="after"><i class="dot ok"></i>정답</span>
+        <span class="after"><i class="dot bad"></i>오답</span>
+      </div>
+      <button class="btn btn-ghost btn-sm btn-block" id="btn-reset" type="button">이 회차 처음부터 다시 풀기</button>
+    </aside>
+  </div>
+
+  <button class="fab" id="fab-nav" type="button" aria-label="문항 목록 열기">☰</button>
+</main>
+
+<dialog id="dlg">
+  <form method="dialog">
+    <h3 id="dlg-title"></h3>
+    <p id="dlg-body"></p>
+    <div class="dlg-actions">
+      <button class="btn btn-ghost" value="cancel" id="dlg-cancel">취소</button>
+      <button class="btn btn-primary" value="ok" id="dlg-ok">확인</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="data/exams.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
